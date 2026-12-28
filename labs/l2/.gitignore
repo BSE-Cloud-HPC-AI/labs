@@ -1,0 +1,4 @@
+# generated per group by ./lab.sh setup; never commit the big file
+shrink/scratch/
+logs/
+compose/.setup_epoch

@@ -1,0 +1,57 @@
+[project]
+name = "bse-hpc-run"
+dynamic = ["version"]
+description = "Run a command, log what the machine did. Self-check and evidence harness for the BSE course Cloud and High Performance Computing (26D025)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mifra Burneo" }]
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9"]
+keywords = ["benchmarking", "teaching", "docker", "self-check", "reproducibility"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Benchmark",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/BSE-Cloud-HPC-AI/labs"
+Repository = "https://github.com/BSE-Cloud-HPC-AI/labs"
+Issues = "https://github.com/BSE-Cloud-HPC-AI/labs/issues"
+Documentation = "https://github.com/BSE-Cloud-HPC-AI/labs/tree/main/harness#readme"
+
+[project.scripts]
+bse-hpc-run = "hpc_run.cli:main"
+# old command name, kept so a stray old reference still works
+hpc-run = "hpc_run.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/hpc_run/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hpc_run"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

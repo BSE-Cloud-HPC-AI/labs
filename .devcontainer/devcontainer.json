@@ -1,0 +1,9 @@
+{
+  "name": "26D025 labs",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+  "customizations": { "vscode": { "extensions": ["ms-python.python"] } }
+}

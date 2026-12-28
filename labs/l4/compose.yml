@@ -1,0 +1,44 @@
+# Lab 4: local Spark, pinned. Started by ./lab.sh; you do not need to run docker compose yourself.
+#
+# Image: the official Apache Spark image (Docker Hub "spark"), Spark 4.2.1, Scala 2.13, Java 17, Python 3.
+# It is pinned by digest. The digest is the one of the multi-architecture index, so the same line pulls the amd64
+# image on Intel and AMD laptops and the arm64 image on Apple silicon. About 800 MB to download, 2.2 GB on disk.
+#
+# Everything is capped and local: 3 GiB of memory for the container (2 GiB of that is the Spark heap), no swap,
+# ports open to 127.0.0.1 only. Spark's event logs (what ./lab.sh ui replays) live in a Docker volume, not in your
+# folders; ./lab.sh clean removes it.
+x-spark: &spark
+  image: spark:4.2.1-scala2.13-java17-python3-ubuntu@sha256:6600d801b121f3e4b52731d587959e589c6cdc71ce9cbc74e67ed79fd91cc3c6
+  environment:
+    HOME: /tmp
+
+services:
+  spark:
+    <<: *spark
+    init: true                   # so Ctrl-C reaches Spark
+    mem_limit: 3g
+    memswap_limit: 3g            # no swap: a run that does not fit is killed, not slowed to a crawl
+    ports: ["127.0.0.1:4040:4040"]
+    volumes:
+      - ${L4_DATA:-./l4-data}:/data:ro
+      - events:/events
+      - ./spark_job.py:/work/spark_job.py:ro
+    working_dir: /work
+    entrypoint: ["/opt/spark/bin/spark-submit", "--driver-memory", "2g", "--conf", "spark.log.level=ERROR",
+                 "--conf", "spark.jars.ivy=/tmp/.ivy2", "--conf", "spark.driver.bindAddress=0.0.0.0", "/work/spark_job.py"]
+
+  history:                       # ./lab.sh ui: browse the stages of runs that have finished
+    <<: *spark
+    mem_limit: 1g
+    ports: ["127.0.0.1:18080:18080"]
+    volumes:
+      - events:/events:ro
+    environment:
+      HOME: /tmp
+      SPARK_NO_DAEMONIZE: "true"
+      SPARK_HISTORY_OPTS: "-Dspark.history.fs.logDirectory=/events -Dspark.history.ui.port=18080"
+      SPARK_DAEMON_MEMORY: 512m
+    entrypoint: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+
+volumes:
+  events:
