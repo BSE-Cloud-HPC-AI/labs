@@ -2,9 +2,11 @@
 
 *26D025 Cloud and High Performance Computing · BSE · covers classes 1 to 4 (13 Jan to 3 Feb 2027)*
 
+<small>MSc. Miguel Francisco Burneo · mifra.burneo@bse.eu</small>
+
 **Do this at home before the first class on Wednesday 13 January. Hand in your proof line by Sunday 10 January, 23:59.**
 
-In class we use your laptop to measure things. There is no time to install everything in the room.
+In class your laptop is the lab: we run things on it and measure them. Installing all of this takes most of an hour, and we would rather not spend the first class watching progress bars.
 
 **Time:** about 45 minutes, most of it waiting for downloads, plus one restart on Windows. Already set up: about 10 minutes.
 **Disk:** keep **20 GB free**. The course itself uses about 10 GB of it.
@@ -143,6 +145,8 @@ uv --version
 
 Docker runs through **Docker Desktop**. We recommend it because the course commands are written for it, and it is free for education. Docker Desktop supports the current macOS and the two before it.
 
+**A very good alternative: OrbStack.** [OrbStack](https://orbstack.dev) does the same job on a Mac, starts faster and uses less memory and battery. It is free for personal use, and the `docker` commands are the same. Install one or the other, not both. If you choose OrbStack, install it in place of step B3 and read "OrbStack" wherever this guide says "Docker Desktop". Its memory setting is under **Settings**, **System**.
+
 ### B1. git (up to 10 minutes)
 
 Press **Cmd + Space**, type `Terminal`, press Enter. Run:
@@ -224,6 +228,8 @@ docker run hello-world
 
 ## Part C: Linux
 
+If Linux is already your everyday system, you probably do not need this part. You may not need half the course either, but please come anyway.
+
 These commands are for Ubuntu. On Linux we use **Docker Engine**, which is smaller than Docker Desktop and runs containers directly on your system.
 
 ### C1. git and uv (3 minutes)
@@ -304,8 +310,8 @@ sudo apt install -y /tmp/code.deb
 A Codespace is a Linux computer at GitHub that you use in your web browser. You install nothing.
 
 1. Create your GitHub account (Part E) and turn on two-factor authentication.
-2. Open <https://github.com/BSE-Cloud-HPC-AI/labs>.
-3. Click **Code**, then **Codespaces**, then **Create codespace on main**. A **2-core** machine is enough.
+2. Open <https://github.com/BSE-Cloud-HPC-AI/labs> and check that you are **signed in** (your picture is at the top right). Signed out, GitHub hides Codespaces.
+3. Click the green **Code** button. It shows two tabs, **Local** and **Codespaces**. Click **Codespaces**, then **Create codespace on main**. A **2-core** machine is enough.
 4. Wait a few minutes. Then open **Terminal**, **New Terminal**.
 5. Run:
 
@@ -319,9 +325,9 @@ If it says `uv: command not found`, run the two `uv` install lines from C1 first
 
 **You should see:** `Hello from Docker!`, then the self-check. Hand in its last line (Part G). It says `(codespaces)`, so we know.
 
-**Cost:** free GitHub accounts have a monthly limit (120 core hours, about 60 hours on a 2-core machine). Without a payment method it stops at the limit and charges nothing. **Stop your Codespace when you finish:** <https://github.com/codespaces>, three dots, **Stop codespace**.
+**Cost:** free GitHub accounts have a monthly limit (120 core hours, about 60 hours on a 2-core machine). Without a payment method it stops at the limit and charges nothing. Optional: GitHub's free [student pack](https://github.com/education/students) raises the limit to 180 core hours. You apply with your BSE email, and approval can take a few days. **Stop your Codespace when you finish:** <https://github.com/codespaces>, three dots, **Stop codespace**.
 
-**If something goes wrong:** (1) no **Codespaces** tab: check that you are signed in and have confirmed your email; (2) `docker` fails in the first minutes: wait, then try again.
+**If something goes wrong:** (1) the **Code** button shows only **Clone**, with no **Codespaces** tab: you are not signed in, or you have not confirmed your email; (2) `docker` fails in the first minutes: wait, then try again.
 
 Come to class with your laptop anyway. You work in the browser.
 
@@ -448,7 +454,7 @@ On Windows and Mac, the RAM number is what Linux or Docker was given. It can be 
 
 ### G2. Hand it in
 
-**Where:** the school's **Google Classroom** for 26D025 (use your BSE email). Your instructor will confirm the exact place there.
+**Where:** the school's **Google Classroom** for 26D025 (use your BSE email), in the question called **Setup proof**. Paste both lines below as your answer.
 
 **By when:** Sunday 10 January 2027, 23:59.
 
@@ -462,8 +468,7 @@ On Windows and Mac, the RAM number is what Linux or Docker was given. It can be 
 ## Stuck?
 
 1. Read the message. Do the one thing it says. Open a new terminal and try again.
-2. Ask an AI assistant. Paste the whole output and say: "I am setting up my laptop for a university course. I use [Windows with Ubuntu / Mac Apple chip / Mac Intel / Linux]. Give me one next step and what I should see. Do not ask me to turn off security features."
+2. Ask an AI assistant. That is not cheating, it is how this gets solved at work. Paste the whole error, say which computer you have (Windows with Ubuntu, Mac with Apple chip, Mac with Intel, Linux), and ask for one step at a time. Do not let it talk you into turning off security features.
 3. Ask a classmate.
-4. **Come to class 1 on 13 January 20 minutes early, at 17:40, for the setup clinic.** Bring your laptop, your charger and the error text.
 
-If your laptop still fails on Sunday 10 January, use Codespaces (Part D). Nobody loses marks for that. Hand in the proof line from the Codespace.
+If your laptop still fails on Sunday 10 January, use Codespaces (Part D) and hand in the proof line from there. Nobody loses marks for that. Bring the laptop to class 1 anyway, with its charger and the error text, and we look at it together after class.
